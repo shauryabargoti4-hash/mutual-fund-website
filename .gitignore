@@ -1,0 +1,6 @@
+# Portable Git binary directory
+mingit/
+
+# System files
+.DS_Store
+Thumbs.db

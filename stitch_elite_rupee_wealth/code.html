@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>GOLDEN RUPEE | Aurelian Finance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#181c24",
+                        "primary-fixed": "#ffe088",
+                        "on-tertiary-container": "#3f4553",
+                        "tertiary-container": "#adb3c3",
+                        "on-tertiary-fixed-variant": "#414754",
+                        "secondary-fixed-dim": "#d2c790",
+                        "on-secondary-fixed-variant": "#4e471c",
+                        "on-primary-fixed": "#241a00",
+                        "surface-container-high": "#262a33",
+                        "error": "#ffb4ab",
+                        "primary": "#f2ca50",
+                        "inverse-primary": "#735c00",
+                        "on-secondary": "#373108",
+                        "on-surface-variant": "#d0c5af",
+                        "surface-tint": "#e9c349",
+                        "surface-bright": "#353943",
+                        "surface-container": "#1c2028",
+                        "tertiary-fixed": "#dde2f3",
+                        "inverse-on-surface": "#2d303a",
+                        "tertiary-fixed-dim": "#c1c6d7",
+                        "on-primary": "#3c2f00",
+                        "on-primary-container": "#554300",
+                        "surface-variant": "#31353e",
+                        "outline": "#99907c",
+                        "on-error": "#690005",
+                        "surface-container-highest": "#31353e",
+                        "outline-variant": "#4d4635",
+                        "inverse-surface": "#e0e2ee",
+                        "on-tertiary": "#2a303d",
+                        "secondary": "#d2c790",
+                        "on-secondary-container": "#c0b680",
+                        "secondary-container": "#4e471c",
+                        "surface": "#10131c",
+                        "on-error-container": "#ffdad6",
+                        "primary-container": "#d4af37",
+                        "on-background": "#e0e2ee",
+                        "tertiary": "#c9cedf",
+                        "surface-container-lowest": "#0a0e16",
+                        "on-surface": "#e0e2ee",
+                        "secondary-fixed": "#efe3aa",
+                        "on-tertiary-fixed": "#161c27",
+                        "on-primary-fixed-variant": "#574500"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "24px",
+                        "stack-unit": "8px",
+                        "gutter": "32px",
+                        "margin-desktop": "64px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "display-xl": ["Inter"],
+                        "display-xl-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-caps": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-xl": ["72px", {"lineHeight": "72px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "display-xl-mobile": ["48px", {"lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "32px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #050810;
+            color: #e0e2ee;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+        }
+
+        .gold-glow-hover:hover {
+            box-shadow: 0 0 40px rgba(242, 202, 80, 0.15);
+        }
+
+        .gold-button {
+            background: linear-gradient(135deg, #f2ca50 0%, #d4af37 100%);
+            color: #050810;
+            box-shadow: 0 4px 20px rgba(242, 202, 80, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+
+        .performance-gradient {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: dash 3s ease-out forwards;
+        }
+
+        @keyframes dash {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .floating {
+            animation: floating 4s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .timeline-glow::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, #f2ca50, transparent);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md">
+<!-- Background Shader -->
+<!-- STITCH_SHADER_START:ANIMATION_4 class="fixed inset-0 w-full h-full -z-10 opacity-60" -->
+<div class="fixed inset-0 w-full h-full -z-10 opacity-60" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_4" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_4');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+varying vec2 v_texCoord;
+uniform float u_time;
+uniform vec2 u_resolution;
+
+void main() {
+    vec2 uv = v_texCoord;
+    
+    // Create a slow, luxury flowing gradient for the background
+    // Deep dark navy and subtle gold shimmers
+    vec3 color1 = vec3(0.02, 0.03, 0.06); // Deep Navy
+    vec3 color2 = vec3(0.04, 0.05, 0.1);   // Lighter Navy
+    vec3 accent = vec3(0.83, 0.69, 0.22); // Gold
+    
+    float noise = sin(uv.x * 3.0 + u_time * 0.5) * cos(uv.y * 2.0 - u_time * 0.3);
+    float glow = smoothstep(0.4, 1.0, noise);
+    
+    vec3 finalColor = mix(color1, color2, uv.y);
+    finalColor += accent * glow * 0.05; // Very subtle golden glow
+    
+    gl_FragColor = vec4(finalColor, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_4 -->
+<!-- Top Navigation (TopAppBar) -->
+<header class="fixed top-0 w-full z-50 bg-background/80 dark:bg-background/80 backdrop-blur-xl border-b border-white/5 h-16 flex justify-between items-center px-margin-mobile">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl">currency_rupee</span>
+<span class="font-display-xl-mobile text-display-xl-mobile font-extrabold tracking-tight text-primary dark:text-primary-fixed">GOLDEN RUPEE</span>
+</div>
+<button class="font-label-caps text-label-caps text-primary px-4 py-2 border border-primary/20 rounded-full hover:bg-primary/10 transition-colors">LOGIN</button>
+</header>
+<main class="pt-16 pb-32">
+<!-- Hero Section -->
+<section class="relative px-margin-mobile pt-12 pb-24 text-center">
+<div class="mb-8 flex justify-center">
+<div class="relative w-64 h-64 floating">
+<img alt="Golden Rupee Symbol" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0NJWm775nnlw99AfFGJ6_s-XlBxvbilbe2c-q88-y2Q0cbA0HQw5WKXuoDFb-3U6IaZRtrgLV5TlIRDugC_GDJmmb9UWNci1wFVfLmWksuEQGiwP2our6JbTqQNHk8H_V3ssC19JJySRV-AUKPA71gUyScrXWMP8_y9g0MHoeblRx4gZfSjT1Yj5n4W7ECKMDKJLN4JblCegC9GH7_ynyNGQS4pERyWtJwNgiSfybVhH3XWi7OfYUcnqi9V2yxAPlHg"/>
+<div class="absolute inset-0 blur-3xl bg-primary/20 -z-10 rounded-full"></div>
+</div>
+</div>
+<h1 class="font-display-xl-mobile text-display-xl-mobile mb-4 text-on-background">The Gold Standard of <span class="text-primary">Wealth.</span></h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-sm mx-auto mb-10">Premium mutual fund management for the modern investor.</p>
+<button class="gold-button w-full max-w-xs h-14 rounded-full font-bold text-lg active:scale-95 transition-transform">Begin Your Journey</button>
+</section>
+<!-- Why Invest (Glass Cards) -->
+<section class="px-margin-mobile space-y-4 mb-24">
+<div class="glass-card p-8 rounded-3xl gold-glow-hover transition-all group">
+<span class="material-symbols-outlined text-primary text-4xl mb-4" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile mb-2">Long-term Growth</h3>
+<p class="text-on-surface-variant">Strategic allocation focused on compounding your capital over generations.</p>
+</div>
+<div class="glass-card p-8 rounded-3xl gold-glow-hover transition-all group">
+<span class="material-symbols-outlined text-primary text-4xl mb-4" style="font-variation-settings: 'FILL' 1;">dashboard_customize</span>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile mb-2">Diversification</h3>
+<p class="text-on-surface-variant">Minimizing risk through globally balanced asset across sectors.</p>
+</div>
+<div class="glass-card p-8 rounded-3xl gold-glow-hover transition-all group">
+<span class="material-symbols-outlined text-primary text-4xl mb-4" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile mb-2">Expert Management</h3>
+<p class="text-on-surface-variant">Professional guidance backed by advanced quantitative analysis.</p>
+</div>
+</section>
+<!-- Performance Section -->
+<section class="px-margin-mobile mb-24">
+<div class="glass-card p-8 rounded-3xl border-primary/10">
+<div class="flex justify-between items-end mb-8">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-1">Portfolio Performance</p>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">14.2% <span class="text-on-surface-variant text-body-lg">Avg Return</span></h2>
+</div>
+<div class="text-right">
+<p class="text-primary font-bold text-lg">500k+</p>
+<p class="text-on-surface-variant text-xs">Trusting Investors</p>
+</div>
+</div>
+<div class="relative h-48 w-full overflow-hidden">
+<svg class="w-full h-full" viewbox="0 0 400 150">
+<path class="performance-gradient" d="M0,130 C50,120 80,100 120,110 C160,120 200,60 250,70 C300,80 340,30 400,20" fill="none" stroke="#f2ca50" stroke-width="3"></path>
+<path class="opacity-10" d="M0,130 C50,120 80,100 120,110 C160,120 200,60 250,70 C300,80 340,30 400,20 L400,150 L0,150 Z" fill="url(#grad)"></path>
+<defs>
+<lineargradient id="grad" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#f2ca50;stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:#f2ca50;stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+</div>
+</section>
+<!-- Categories (Asymmetric Bento) -->
+<section class="px-margin-mobile mb-24">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-8 text-center">Curated Portfolios</h2>
+<div class="grid grid-cols-2 gap-4">
+<div class="glass-card p-6 rounded-2xl flex flex-col justify-between aspect-square">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+<span class="font-bold">Equity Funds</span>
+</div>
+<div class="glass-card p-6 rounded-2xl flex flex-col justify-between aspect-square mt-8">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">savings</span>
+<span class="font-bold">Debt Funds</span>
+</div>
+<div class="glass-card p-6 rounded-2xl flex flex-col justify-between aspect-square -mt-8">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">diversity_2</span>
+<span class="font-bold">Hybrid Funds</span>
+</div>
+<div class="glass-card p-6 rounded-2xl flex flex-col justify-between aspect-square">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="font-bold">ELSS</span>
+</div>
+</div>
+</section>
+<!-- SIP Journey (Timeline) -->
+<section class="px-margin-mobile mb-24 relative timeline-glow">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-12 text-center">The SIP Journey</h2>
+<div class="relative space-y-16 pl-8">
+<div class="relative">
+<div class="absolute -left-[38px] top-1 w-5 h-5 rounded-full bg-primary shadow-[0_0_15px_#f2ca50]"></div>
+<h3 class="font-bold text-xl mb-1">Step 1: Start SIP</h3>
+<p class="text-on-surface-variant">Define your financial goals and choose a monthly plan that fits your lifestyle.</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[38px] top-1 w-5 h-5 rounded-full bg-primary/40 border border-primary"></div>
+<h3 class="font-bold text-xl mb-1">Step 2: Stay Invested</h3>
+<p class="text-on-surface-variant">Market volatility is noise. Regular discipline is the music of wealth creation.</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[38px] top-1 w-5 h-5 rounded-full bg-primary/20 border border-primary/60"></div>
+<h3 class="font-bold text-xl mb-1">Step 3: Build Wealth</h3>
+<p class="text-on-surface-variant">Watch your wealth compound over time and enjoy total financial freedom.</p>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="px-margin-mobile mb-24 overflow-x-auto">
+<div class="flex gap-6 pb-4">
+<div class="glass-card p-8 rounded-3xl min-w-[280px] italic text-on-surface-variant">
+                    "Finally, a mutual fund experience that feels as premium as the returns it generates."
+                    <div class="not-italic mt-6 font-bold text-primary">— Rohan M.</div>
+</div>
+<div class="glass-card p-8 rounded-3xl min-w-[280px] italic text-on-surface-variant">
+                    "The transparency and digital-first approach of Golden Rupee is unmatched in India."
+                    <div class="not-italic mt-6 font-bold text-primary">— Ananya K.</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="px-margin-mobile mb-24">
+<div class="glass-card p-10 rounded-[3rem] text-center border-primary/20 overflow-hidden relative">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 blur-3xl rounded-full"></div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-6">Ready to invest in your future?</h2>
+<button class="gold-button h-16 px-10 rounded-full font-extrabold text-xl w-full">Start Investing Now</button>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-dim py-12 px-margin-mobile border-t border-white/5 flex flex-col items-center gap-8 text-center mb-20">
+<div class="font-headline-lg text-headline-lg text-primary font-extrabold tracking-tighter">GOLDEN RUPEE</div>
+<div class="flex flex-wrap justify-center gap-6 text-on-surface-variant font-body-md">
+<a class="hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Privacy</a>
+<a class="hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Terms</a>
+<a class="hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Disclosure</a>
+<a class="hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Help</a>
+</div>
+<p class="text-on-surface-variant text-sm opacity-60">© 2024 Golden Rupee Mutual Funds. SEBI Registered.</p>
+</footer>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe px-4 bg-surface-container-lowest/80 backdrop-blur-2xl border-t border-white/10 rounded-t-lg shadow-[0_-10px_40px_rgba(242,202,80,0.1)]">
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed gap-1 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home_app_logo</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-tertiary-container dark:text-on-tertiary-container gap-1 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-label-caps text-label-caps">Invest</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-tertiary-container dark:text-on-tertiary-container gap-1 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-label-caps text-label-caps">Portfolio</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-tertiary-container dark:text-on-tertiary-container gap-1 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">person_pin</span>
+<span class="font-label-caps text-label-caps">Account</span>
+</a>
+</nav>
+<script>
+        // Simple intersection observer for reveal animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100');
+                    entry.target.classList.remove('opacity-0', 'translate-y-8');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-700', 'ease-out');
+            observer.observe(card);
+        });
+    </script>
+</body></html>

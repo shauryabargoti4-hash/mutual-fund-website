@@ -1,0 +1,245 @@
+/* Design System Tokens */
+:root {
+    --bg-primary: #0a0c10;
+    --bg-secondary: #12161f;
+    --gold-primary: #d4af37;
+    --gold-secondary: #aa8514;
+    --gold-light: #f3e5ab;
+    --text-primary: #ffffff;
+    --text-secondary: #9eaab6;
+    --glass-bg: rgba(18, 22, 31, 0.6);
+    --glass-border: rgba(212, 175, 55, 0.15);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+    --font-heading: 'Cinzel', serif;
+    --font-body: 'Outfit', sans-serif;
+    --transition-smooth: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+}
+
+body {
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--gold-secondary);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold-primary);
+}
+
+/* Background Ambient Lights */
+.ambient-glow {
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(150px);
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+}
+.glow-1 {
+    top: -100px;
+    left: -100px;
+    background: radial-gradient(circle, var(--gold-primary) 0%, transparent 70%);
+}
+.glow-2 {
+    bottom: -150px;
+    right: -150px;
+    background: radial-gradient(circle, var(--gold-secondary) 0%, transparent 70%);
+}
+
+/* Scroll Container & Sticky Wrapper */
+.scroll-container {
+    position: relative;
+    height: 480vh; /* Adjust length of scroll */
+    z-index: 5;
+    background-color: #07090c;
+}
+
+.sticky-wrapper {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#scroll-canvas {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.canvas-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 30%, rgba(7, 9, 12, 0.85) 90%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Scroll-based Overlays */
+.scroll-overlay-content {
+    position: absolute;
+    top: 50%;
+    left: 8%;
+    transform: translateY(-50%) translateX(-40px);
+    width: 420px;
+    max-width: 85%;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 3;
+    transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1), transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.scroll-overlay-content.active {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(-50%) translateX(0);
+}
+
+.scroll-container .glass-card {
+    background: rgba(18, 22, 31, 0.55);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: var(--glass-shadow), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.scroll-container .glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--gold-light), var(--gold-secondary));
+}
+
+.card-icon {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--gold-primary);
+    margin-bottom: 15px;
+    opacity: 0.7;
+}
+
+.scroll-container .glass-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.scroll-container .glass-card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* Responsiveness */
+@media (max-width: 991px) {
+    .scroll-overlay-content {
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90%;
+    }
+    .scroll-overlay-content.active {
+        transform: translate(-50%, -50%);
+    }
+    .scroll-container .glass-card {
+        padding: 25px;
+    }
+}
+
+/* Merged custom styles from stitch_elite_rupee_wealth/code.html */
+.glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+}
+
+.gold-glow-hover:hover {
+    box-shadow: 0 0 40px rgba(242, 202, 80, 0.15);
+}
+
+.gold-button {
+    background: linear-gradient(135deg, #f2ca50 0%, #d4af37 100%);
+    color: #050810;
+    box-shadow: 0 4px 20px rgba(242, 202, 80, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.performance-gradient {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: dash 3s ease-out forwards;
+}
+
+@keyframes dash {
+    to { stroke-dashoffset: 0; }
+}
+
+.floating {
+    animation: floating 4s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+}
+
+.timeline-glow::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, #f2ca50, transparent);
+}
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
